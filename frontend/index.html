@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robo-Learning Token (RLT) - Learn to Earn</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🤖 RLT</h1>
+            <div class="nav-links">
+                <a href="#tasks">Tasks</a>
+                <a href="#marketplace">Data Market</a>
+                <a href="#leaderboard">Leaderboard</a>
+                <a href="#achievements">Achievements</a>
+            </div>
+            <div class="wallet-section">
+                <div id="rltBalance" class="rlt-display">0 RLT</div>
+                <button id="connectBtn" class="btn-primary">Connect</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Learn Robotics.<br>Earn RLT.</h1>
+            <p class="hero-subtitle">Complete physical robot tasks, earn tokens, unlock achievements, and sell valuable sensor data to AI labs.</p>
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <div class="stat-number" id="totalRLT">0</div>
+                    <div class="stat-label">RLT Earned</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <div class="stat-label">Tasks Completed</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="userRank">-</div>
+                    <div class="stat-label">Global Rank</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" data-tab="tasks">🎯 Tasks</button>
+                <button class="tab" data-tab="marketplace">📊 Data Market</button>
+                <button class="tab" data-tab="leaderboard">🏆 Leaderboard</button>
+                <button class="tab" data-tab="achievements">⭐ Achievements</button>
+            </div>
+
+            <!-- Tasks Tab -->
+            <div id="tasks-tab" class="tab-content active">
+                <h2>Available Tasks</h2>
+                <div class="tasks-grid">
+                    <div class="task-card">
+                        <div class="task-header">
+                            <span class="badge beginner">Beginner</span>
+                            <span class="reward">+50 RLT</span>
+                        </div>
+                        <h3>Basic Navigation</h3>
+                        <p>Navigate robot 10m forward and return to start</p>
+                        <div class="task-stats">
+                            <span>⏱️ ~5 min</span>
+                            <span>✅ 1,234 completed</span>
+                        </div>
+                        <button class="btn-secondary">Start Task</button>
+                    </div>
+                    <div class="task-card">
+                        <div class="task-header">
+                            <span class="badge intermediate">Intermediate</span>
+                            <span class="reward">+150 RLT</span>
+                        </div>
+                        <h3>Object Detection</h3>
+                        <p>Use camera to detect and classify 5 objects</p>
+                        <div class="task-stats">
+                            <span>⏱️ ~15 min</span>
+                            <span>✅ 567 completed</span>
+                        </div>
+                        <button class="btn-secondary">Start Task</button>
+                    </div>
+                    <div class="task-card">
+                        <div class="task-header">
+                            <span class="badge advanced">Advanced</span>
+                            <span class="reward">+500 RLT</span>
+                        </div>
+                        <h3>SLAM Mapping</h3>
+                        <p>Create 3D map of environment using LiDAR</p>
+                        <div class="task-stats">
+                            <span>⏱️ ~30 min</span>
+                            <span>✅ 89 completed</span>
+                        </div>
+                        <button class="btn-secondary">Start Task</button>
+                    </div>
+                </div>
+                
+                <div class="proof-submission">
+                    <h3>Submit Proof-of-Task</h3>
+                    <input type="text" placeholder="Task ID" class="input">
+                    <input type="text" placeholder="IPFS Hash (sensor logs)" class="input">
+                    <input type="text" placeholder="Robot Signature (TPM)" class="input">
+                    <button class="btn-primary">Submit for Verification</button>
+                </div>
+            </div>
+
+            <!-- Data Marketplace Tab -->
+            <div id="marketplace-tab" class="tab-content">
+                <div class="marketplace-header">
+                    <h2>Robot Data Marketplace</h2>
+                    <button class="btn-primary">List Dataset</button>
+                </div>
+                <div class="datasets-grid">
+                    <div class="dataset-card">
+                        <div class="dataset-type">LiDAR</div>
+                        <h3>Urban Mapping Dataset</h3>
+                        <p>50GB of LiDAR scans from city environment</p>
+                        <div class="dataset-info">
+                            <span>📦 50GB</span>
+                            <span>💰 1,000 RLT</span>
+                            <span>📈 23 sales</span>
+                        </div>
+                        <button class="btn-secondary">Purchase</button>
+                    </div>
+                    <div class="dataset-card">
+                        <div class="dataset-type">Trajectory</div>
+                        <h3>Manipulation Trajectories</h3>
+                        <p>Robot arm joint data for pick-and-place tasks</p>
+                        <div class="dataset-info">
+                            <span>📦 2GB</span>
+                            <span>💰 250 RLT</span>
+                            <span>📈 67 sales</span>
+                        </div>
+                        <button class="btn-secondary">Purchase</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Tab -->
+            <div id="leaderboard-tab" class="tab-content">
+                <h2>🏆 Global Leaderboard</h2>
+                <div class="leaderboard-table">
+                    <div class="leaderboard-row header">
+                        <span>Rank</span>
+                        <span>User</span>
+                        <span>Tasks</span>
+                        <span>RLT Earned</span>
+                    </div>
+                    <div class="leaderboard-row">
+                        <span class="rank gold">🥇 1</span>
+                        <span>0x1234...5678</span>
+                        <span>1,234</span>
+                        <span>156,789 RLT</span>
+                    </div>
+                    <div class="leaderboard-row">
+                        <span class="rank silver">🥈 2</span>
+                        <span>0xabcd...efgh</span>
+                        <span>987</span>
+                        <span>123,456 RLT</span>
+                    </div>
+                    <div class="leaderboard-row">
+                        <span class="rank bronze">🥉 3</span>
+                        <span>0x9876...5432</span>
+                        <span>856</span>
+                        <span>98,765 RLT</span>
+                    </div>
+                </div>
+
+                <div class="challenges-section">
+                    <h3>🎯 Active Challenges</h3>
+                    <div class="challenge-card">
+                        <h4>Run 1M Kilometers Challenge</h4>
+                        <p>Sponsored by XYZ Motors • Prize Pool: $10,000</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 67%"></div>
+                        </div>
+                        <span>67% Complete • Ends in 12 days</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Tab -->
+            <div id="achievements-tab" class="tab-content">
+                <h2>⭐ Your Achievements</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-card unlocked">
+                        <div class="achievement-icon">🎖️</div>
+                        <h3>First Steps</h3>
+                        <p>Complete your first task</p>
+                        <span class="tier bronze">Bronze</span>
+                    </div>
+                    <div class="achievement-card unlocked">
+                        <div class="achievement-icon">🔥</div>
+                        <h3>On Fire</h3>
+                        <p>Complete 10 tasks in a row</p>
+                        <span class="tier silver">Silver</span>
+                    </div>
+                    <div class="achievement-card locked">
+                        <div class="achievement-icon">👑</div>
+                        <h3>Robot Master</h3>
+                        <p>Complete 100 tasks</p>
+                        <span class="tier gold">Gold</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>🤖 Robo-Learning Token (RLT) - Learn. Earn. Contribute.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
